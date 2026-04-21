@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Thêm bác sĩ</title>
+</head>
+<body>
+
+<h2>Thêm bác sĩ</h2>
+
+<form th:action="@{/save}" method="post" th:object="${doctor}">
+  <p>Mã: <input type="text" th:field="*{id}"></p>
+  <p>Tên: <input type="text" th:field="*{name}"></p>
+  <p>Chuyên khoa: <input type="text" th:field="*{specialty}"></p>
+  <p>Kinh nghiệm: <input type="number" th:field="*{experienceYears}"></p>
+  <p>SĐT: <input type="text" th:field="*{phone}"></p>
+  <p>Địa chỉ: <input type="text" th:field="*{address}"></p>
+  <p>Ngày vào làm: <input type="date" th:field="*{joinDate}"></p>
+  <p>Avatar (tên file): <input type="text" th:field="*{avatar}"></p>
+
+  <button type="submit">Lưu</button>
+</form>
+
+
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Specialty</th>
+        <th>Avatar</th>
+        <th>Action</th> <!-- thêm -->
+    </tr>
+
+    <tr th:each="d : ${doctors}">
+        <td th:text="${d.id}"></td>
+        <td th:text="${d.name}"></td>
+        <td th:text="${d.specialty}"></td>
+        <td>
+            <img th:src="@{'/images/' + ${d.avatar}}" width="80"/>
+        </td>
+
+        <!-- nút -->
+        <td>
+            <a th:href="@{|/edit/${d.id}|}">Sửa</a> |
+            <a th:href="@{|/delete/${d.id}|}"
+               onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</a>
+        </td>
+    </tr>
+</table>
+
+<!-- nút thêm -->
+<br>
+<a th:href="@{/add}">➕ Thêm bác sĩ</a>
